@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>नॅशनल फ्रुट कंपनी (NFC नाशिक)</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#f0fdf4;color:#0f172a;padding-bottom:40px}
+header{background:#15803d;color:#fef9c3;padding:12px;text-align:center;font-weight:bold;font-size:19px;border-bottom:3px solid #eab308}
+nav{display:flex;background:#166534;position:sticky;top:0;z-index:10;overflow-x:auto}
+nav button{flex:1;padding:10px 3px;border:0;background:none;color:#dcfce7;font-weight:bold;font-size:11px;cursor:pointer;white-space:nowrap}
+nav button.act{background:#fef9c3;color:#14532d;border-bottom:3px solid #15803d}
+.pg{display:none;padding:12px;max-width:750px;margin:auto}.pg.act{display:block}
+.card{background:#fff;padding:12px;border-radius:10px;border:2px solid #86efac;margin-bottom:12px}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}.row>div{flex:1;min-width:110px}
+label{display:block;font-size:12px;font-weight:bold;color:#166534;margin-bottom:3px}
+input,select{width:100%;padding:8px;border:1.5px solid #bbf7d0;border-radius:6px;font-size:14px;background:#f8fafc}
+.btn{width:100%;padding:11px;border:0;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;margin-top:4px}
+.bg{background:#15803d;color:#fff}.by{background:#eab308;color:#14532d}.br{background:#dc2626;color:#fff;width:auto;padding:5px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{background:#dcfce7;color:#14532d;padding:7px 4px;border:1.5px solid #16a34a;text-align:left}
+td{padding:6px 4px;border:1px solid #86efac}.num{text-align:right}
+.patti{background:#fff;border:3px solid #15803d;border-radius:10px;padding:12px}
+.lh{text-align:center;border-bottom:2px solid #15803d;padding-bottom:6px;margin-bottom:8px}
+.lh-top,.lh-names{display:flex;justify-content:space-between;font-size:11px;font-weight:bold}.lh-top{color:#15803d}
+.lh h2{margin:3px 0;color:#15803d;font-size:22px}.lh p{margin:0;color:#b45309;font-weight:bold;font-size:13px}
+.lh-addr{background:#15803d;color:#fef9c3;font-size:11px;padding:4px;border-radius:4px;margin-top:4px;font-weight:bold}
+.tot-box{background:#15803d;color:#fef9c3;padding:9px;font-weight:bold;font-size:17px;border-radius:6px;margin-top:6px;text-align:right}
+.galla{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.gbox{background:#fef9c3;border:1.5px solid #16a34a;padding:8px;border-radius:8px;text-align:center}.gbox b{display:block;font-size:16px;color:#14532d;margin-top:2px}
+</style>
+</head>
+<body>
+<header>नॅशनल फ्रुट कंपनी (NFC नाशिक)</header>
+<nav><button class="act" onclick="tab(0,this)">१. बोली/स्कॅन</button><button onclick="tab(1,this)">२. व्यापारी</button><button onclick="tab(2,this)">३. किसान</button><button onclick="tab(3,this)">४. रोकड/खाते</button><button onclick="tab(4,this)">५. पगार/हाजरी</button><button onclick="tab(5,this)">६. सेटिंग</button></nav>
+<div class="pg act" id="p0">
+  <div class="card"><label>📸 डायरी फोटोमधून ऑटो एन्ट्री (AI स्कॅन)</label><input type="file" accept="image/*" onchange="scan(event)"><div id="st" style="font-size:13px;font-weight:bold;color:#15803d;margin-top:6px"></div></div>
+  <div class="card">
+    <div class="row"><div><label>तारीख</label><input type="date" id="d"></div><div><label>किसान (मालक)</label><input id="k" list="kl" placeholder="उदा. महादेव बोराडे"><datalist id="kl"></datalist></div></div>
+    <div class="row"><div><label>व्यापारी (खरेदीदार)</label><input id="v" list="vl" placeholder="उदा. अब्बास / कॅश"><datalist id="vl"></datalist></div><div><label>माल / फळ</label><input id="m" list="fl" placeholder="फळ निवडा / लिहा"><datalist id="fl"><option value="पेरू"><option value="डाळिंब"><option value="द्राक्षे"><option value="आंबा"><option value="सफरचंद"><option value="केळी"><option value="पपई"><option value="टरबूज"><option value="खरबूज"><option value="सीताफळ"><option value="बोर"><option value="संत्री"><option value="मोसंबी"></datalist></div></div>
+    <div class="row"><div><label>कॅरेट</label><input type="number" id="c" value="1"></div><div><label>वजन (Kg)</label><input type="number" id="w" placeholder="वजन"></div><div><label>भाव (₹)</label><input type="number" id="r" placeholder="भाव"></div></div>
+    <button class="btn bg" onclick="add()">+ विक्री यादीत जोडा</button>
+  </div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>विक्री यादी (नावावर टॅप करून एडिट करा)</b><button class="btn br" onclick="rst()">Clear</button></div><div style="overflow-x:auto"><table><thead><tr><th>किसान</th><th>व्यापारी</th><th class="num">कॅरेट</th><th class="num">वजन</th><th class="num">भाव</th><th class="num">रुपये</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</div>
+<div class="pg" id="p1">
+  <div class="card"><div class="row"><div><label>व्यापारी निवडा</label><select id="sv" onchange="chgV()"></select></div><div><label>बिल नं.</label><input id="bn" value="101" oninput="slip()"></div></div><div class="row"><div><label>मागील बाकी (₹)</label><input type="number" id="ap" value="0" oninput="slip()"></div><div><label>जमा रक्कम (₹)</label><input type="number" id="jm" value="0" oninput="slip()"></div><div><label>सेवा शुल्क %</label><input type="number" id="pc" value="0" oninput="slip()"></div><div><label>कॅरेट खर्च (₹)</label><input type="number" id="cf" value="0" oninput="slip()"></div></div></div>
+  <div class="patti"><div class="lh"><div class="lh-top"><span>संपर्क: एस. बी. बागवान</span><span>Subject to Nashik Jurisdiction</span><span>रजि. फ्रुट मर्चंट</span></div><div class="lh-names"><span>जावेद बागवान: 9657464544</span><span>जमील बागवान: 9923021999</span><span>आबिद बागवान: 9175391889</span></div><h2>नॅशनल फ्रुट कंपनी</h2><p>फ्रुट मर्चंट अँड कमिशन एजंट</p><div class="lh-addr">फ्रुट मार्केट यार्ड, शॉप नं. ६३, आर.टी.ओ. समोर, पेठरोड, पंचवटी, नाशिक - ४२२००३</div></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:bold;margin-bottom:6px"><div>व्यापारी: <span id="pv"></span><br>नं.: <span id="pbn"></span> | ता.: <span id="pdt"></span></div><div style="text-align:right">मा. बाकी: <span id="pap">0</span> | जमा: <span id="pjm">0</span><br>शिल्लक: <span id="psh">0</span></div></div><table><thead><tr><th>तपशिल</th><th class="num">कॅरेट</th><th class="num">वजन</th><th class="num">भाव</th><th class="num">रुपये</th></tr></thead><tbody id="stb"></tbody></table><div style="background:#fef9c3;padding:6px;border:1.5px solid #16a34a;margin-top:4px;font-size:13px;font-weight:bold;display:flex;justify-content:space-between"><span>सेवा शुल्क: ₹<span id="cm">0</span></span><span>एकूण: ₹<span id="tc">0</span></span></div><div class="tot-box">एकूण देणे बाकी: ₹ <span id="gt">0</span></div></div>
+  <button class="btn bg" style="margin-top:8px" onclick="waImg(1)">📲 पट्टी फोटो शेअर / प्रिंट करा</button>
+</div>
+<div class="pg" id="p2">
+  <div class="card"><div class="row"><div><label>किसान निवडा</label><select id="sk" onchange="krep()"></select></div><div><label>तारीख फिल्टर</label><input type="date" id="dt" onchange="krep()"></div></div><div class="row"><div><label>सेवा शुल्क (%)</label><input type="number" id="kcm" value="10" oninput="krep()"></div><div><label>कॅरेट भाडे (₹ प्रति कॅरेट)</label><input type="number" id="kcf" value="15" oninput="krep()"></div></div></div>
+  <div class="patti"><div class="lh"><div class="lh-top"><span>संपर्क: एस. बी. बागवान</span><span>Subject to Nashik Jurisdiction</span><span>रजि. फ्रुट मर्चंट</span></div><div class="lh-names"><span>जावेद बागवान: 9657464544</span><span>जमील बागवान: 9923021999</span><span>आबिद बागवान: 9175391889</span></div><h2>नॅशनल फ्रुट कंपनी</h2><p>फ्रुट मर्चंट अँड कमिशन एजंट</p><div class="lh-addr">फ्रुट मार्केट यार्ड, शॉप नं. ६३, आर.टी.ओ. समोर, पेठरोड, पंचवटी, नाशिक - ४२२००३</div></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:bold;margin-bottom:6px"><span>किसान: <span id="pk"></span></span><span>ता.: <span id="pkd"></span></span></div><table><thead><tr><th>माल / फळ</th><th class="num">कॅरेट</th><th class="num">वजन</th><th class="num">भाव</th><th class="num">रुपये</th></tr></thead><tbody id="ktb"></tbody></table><div id="kps" style="background:#fef9c3;padding:6px;border:1.5px solid #16a34a;margin-top:4px;font-size:13px;font-weight:bold"></div><div class="tot-box" id="ktc">निव्वळ रुपये: ₹ 0</div></div>
+  <button class="btn bg" style="margin-top:8px" onclick="waImg(0)">📲 किसान पट्टी फोटो शेअर / प्रिंट करा</button>
+</div>
+<div class="pg" id="p3">
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>💰 आजचा गल्ला व हिशोब (Cashbook)</b><input type="date" id="ld" onchange="lrep()" style="width:auto;padding:4px 8px"></div><div class="galla"><div class="gbox"><span>नगदी बिक्री + व्यापारी जमा</span><b id="gin">₹ 0</b></div><div class="gbox"><span>किसान पेमेंट + दुकान खर्च</span><b id="gout" style="color:#dc2626">₹ 0</b></div></div><div class="tot-box" id="gbal" style="text-align:center">आज गल्ल्यात शिल्लक: ₹ 0</div></div>
+  <div class="card"><b>📝 नवीन जमा / पेमेंट / दुकान खर्च नोंदवा</b><div class="row" style="margin-top:6px"><div><label>प्रकार निवडा</label><select id="lt" onchange="ltype()"><option value="vj">व्यापारी जमा (आली रक्कम)</option><option value="kp">किसान पट्टी पेमेंट (दिली रक्कम)</option><option value="ex">दुकान खर्च (हमाली/भाडे/चहा)</option></select></div><div><label>नाव / तपशिल</label><input id="ln" list="nl" placeholder="नाव किंवा खर्चाचे कारण"><datalist id="nl"></datalist></div></div><div class="row"><div><label>रक्कम (₹)</label><input type="number" id="la" placeholder="रुपये"></div><div><label>माध्यम / शेरा</label><input id="lm" placeholder="कॅश / PhonePe / GPay"></div></div><button class="btn bg" onclick="addL()">+ नोंद करा आणि WhatsApp पावती बनवा</button></div>
+  <div class="card"><b>📒 खातेवही यादी (पावतीसाठी 📲 वर टॅप करा)</b><div style="overflow-x:auto"><table><thead><tr><th>प्रकार</th><th>नाव/तपशिल</th><th class="num">रुपये</th><th>पावती</th></tr></thead><tbody id="ltb"></tbody></table></div></div>
+  <div class="card"><b>📑 पार्टी खातेवही / स्टेटमेंट (व्यापारी / किसान / कामगार)</b><div class="row" style="margin-top:6px"><div><label>खाते निवडा</label><select id="stsel" onchange="showStmt()"></select></div></div><div style="overflow-x:auto"><table><thead><tr><th>तारीख</th><th>तपशिल</th><th class="num">जमा/माल (+)</th><th class="num">दिले/वजा (-)</th></tr></thead><tbody id="stmttb"></tbody></table></div><div class="tot-box" id="stmtbal" style="font-size:15px">एकूण शिल्लक बाकी: ₹ 0</div><button class="btn bg" style="margin-top:6px" onclick="stmtImg()">📲 संपूर्ण स्टेटमेंट WhatsApp / प्रिंट करा</button></div>
+  <div class="card"><b>👤 नवीन खाते उघडा (कस्टमर / किसान + मागील बाकी)</b><div class="row" style="margin-top:6px"><div><label>खाते प्रकार</label><select id="at"><option value="v">व्यापारी (कस्टमर)</option><option value="k">किसान (शेतकरी)</option></select></div><div><label>पूर्ण नाव</label><input id="an" placeholder="उदा. राजू शेठ / पाटील"></div></div><div class="row"><div><label>मोबाईल नं.</label><input id="am" type="tel" placeholder="98xxxxxxxx"></div><div><label>मागील बाकी (₹)</label><input id="ab" type="number" value="0"></div></div><button class="btn bg" onclick="addAcc()">+ कायमचे खाते जोडा</button><div id="al" style="font-size:12px;color:#166534;margin-top:6px;font-weight:bold"></div></div>
+</div>
+<div class="pg" id="p4">
+  <div class="card"><b>👷 कामगार / लेबर जोडा (महिना पगार)</b><div class="row" style="margin-top:6px"><div><label>कामगार नाव</label><input id="sn" placeholder="उदा. राजू हमाल"></div><div><label>महिना पगार (₹)</label><input id="ss" type="number" placeholder="उदा. 12000"></div></div><button class="btn bg" onclick="addStf()">+ कामगार यादीत जोडा</button></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>📅 रोजची हाजरी व पगार हिशोब</b><input type="date" id="hd" onchange="srep()" style="width:auto;padding:4px 8px"></div><div style="overflow-x:auto"><table><thead><tr><th>कामगार</th><th>आजची हाजरी</th><th class="num">हजर/पगार</th><th>स्लिप</th></tr></thead><tbody id="stftb"></tbody></table></div></div>
+  <div class="card"><b>💸 उचल (Advance) / पगार जमा करा</b><div class="row" style="margin-top:6px"><div><label>कामगार निवडा</label><select id="spn"></select></div><div><label>रक्कम (₹)</label><input id="spa" type="number" placeholder="उचल / पगार"></div></div><div class="row"><div><label>तपशिल</label><input id="spm" placeholder="उचल / महिना पगार"></div></div><button class="btn bg" onclick="payStf()">+ उचल/पगार नोंद करा (गल्ल्यातून वजा)</button></div>
+</div>
+<div class="pg" id="p5">
+  <div class="card"><label>🔑 Gemini API Key (AI फोटो स्कॅनसाठी)</label><input id="ak" placeholder="AIzaSy..."><button class="btn bg" onclick="saveKey()">Save Key</button></div>
+  <div class="card"><b>💾 डेटा बॅकअप आणि रिस्टोर</b><button class="btn by" style="margin-top:6px" onclick="expData()">📥 संपूर्ण डेटा बॅकअप डाउनलोड करा</button><label style="margin-top:10px">📤 जुना बॅकअप फाईल रिस्टोर करा</label><input type="file" accept=".json" onchange="impData(event)"></div>
+</div>
+<script>
+const td=new Date().toISOString().slice(0,10);['d','ld','hd'].forEach(i=>document.getElementById(i).value=td);document.getElementById('bn').value=Math.floor(1000+Math.random()*9000);document.getElementById('ak').value=localStorage.getItem('nfc_ak')||'';
+let db=JSON.parse(localStorage.getItem('nfc_db')||'[]'),ld=JSON.parse(localStorage.getItem('nfc_ld')||'[]'),ac=JSON.parse(localStorage.getItem('nfc_ac')||'[]'),stf=JSON.parse(localStorage.getItem('nfc_stf')||'[]'),att=JSON.parse(localStorage.getItem('nfc_att')||'{}');
+const sv=()=>{localStorage.setItem('nfc_db',JSON.stringify(db));localStorage.setItem('nfc_ld',JSON.stringify(ld));localStorage.setItem('nfc_ac',JSON.stringify(ac));localStorage.setItem('nfc_stf',JSON.stringify(stf));localStorage.setItem('nfc_att',JSON.stringify(att));};
+function expData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,ld,ac,stf,att})],{type:'application/json'}));a.download='NFC_Backup_'+td+'.json';a.click();}
+function impData(ev){const f=ev.target.files.item(0);if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o.db)db=o.db;if(o.ld)ld=o.ld;if(o.ac)ac=o.ac;if(o.stf)stf=o.stf;if(o.att)att=o.att;sv();ren();alert('✅ डेटा रिस्टोर झाला!');}catch(e){alert('चुकीची फाईल');}};rd.readAsText(f);}
+function addStf(){const n=document.getElementById('sn').value.trim(),s=+document.getElementById('ss').value||0;if(!n||!s)return alert('नाव आणि पगार टाका');stf=stf.filter(x=>x.n!==n);stf.push({n,s});sv();document.getElementById('sn').value='';document.getElementById('ss').value='';ren();}
+function mkAtt(n,v){att[(document.getElementById('hd').value||td)+'_'+n]=v;sv();ren();}
+function payStf(){const n=document.getElementById('spn').value,a=+document.getElementById('spa').value||0,m=document.getElementById('spm').value.trim()||'उचल/पगार';if(!n||!a)return alert('कामगार आणि रक्कम टाका');ld.unshift({id:Date.now(),d:document.getElementById('hd').value||td,t:'ex',n:'पगार: '+n,a,m});sv();document.getElementById('spa').value='';document.getElementById('spm').value='';ren();alert(n+' यांना ₹'+a+' नोंद झाले!');}
+function addAcc(){const t=document.getElementById('at').value,n=document.getElementById('an').value.trim(),m=document.getElementById('am').value.trim(),b=+document.getElementById('ab').value||0;if(!n)return alert('नाव टाका');ac=ac.filter(x=>!(x.t===t&&x.n===n));ac.push({t,n,m,b});sv();ren();document.getElementById('an').value='';document.getElementById('am').value='';document.getElementById('ab').value='0';alert(n+' यांचे खाते जोडले गेले!');}
+function saveKey(){localStorage.setItem('nfc_ak',document.getElementById('ak').value.trim());alert('API Key सेव्ह झाली!');}
+function tab(i,b){document.querySelectorAll('.pg').forEach((p,idx)=>p.classList.toggle('act',idx===i));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));b.classList.add('act');ren();}
+function add(){const k=document.getElementById('k').value.trim()||'पार्टी',v=document.getElementById('v').value.trim()||'कॅश',m=document.getElementById('m').value.trim()||'-',c=+document.getElementById('c').value||1,w=+document.getElementById('w').value||0,r=+document.getElementById('r').value||0;if(!w||!r)return alert('वजन आणि भाव टाका');db.unshift({id:Date.now(),d:document.getElementById('d').value||td,k,v:v.toLowerCase()==='cash'?'कॅश':v,m,c,w,r,a:Math.round(w*r)});sv();ren();document.getElementById('w').value='';document.getElementById('r').value='';}
+function del(id){db=db.filter(x=>x.id!==id);sv();ren();}function rst(){if(confirm('सर्व यादी साफ करायची का?')){db.length=0;sv();ren();}}
+function ed(id,f){const x=db.find(i=>i.id===id);if(!x)return;const old=x[f],v=prompt(f==='k'?'किसानचे नवीन नाव:':'व्यापाऱ्याचे नवीन नाव:',old);if(v&&v.trim()&&v.trim()!==old){let nv=v.trim();if(f==='v'&&nv.toLowerCase()==='cash')nv='कॅश';x[f]=nv;sv();ren();}}
+function ltype(){const t=document.getElementById('lt').value,dl=document.getElementById('nl');dl.innerHTML='';const arr=t==='vj'?Array.from(new Set(db.filter(x=>x.v!=='कॅश').map(x=>x.v).concat(ac.filter(x=>x.t==='v').map(x=>x.n)))):t==='kp'?Array.from(new Set(db.map(x=>x.k).concat(ac.filter(x=>x.t==='k').map(x=>x.n)))):new Array('हमाली','गाडी भाडे','चहा-पाणी','दुकान खर्च','मुनीम पगार');arr.forEach(n=>{const o=document.createElement('option');o.value=n;dl.appendChild(o);});}
+function addL(){const t=document.getElementById('lt').value,n=document.getElementById('ln').value.trim(),a=+document.getElementById('la').value||0,m=document.getElementById('lm').value.trim()||'कॅश';if(!n||!a)return alert('नाव आणि रक्कम टाका');const item={id:Date.now(),d:document.getElementById('ld').value||td,t,n,a,m};ld.unshift(item);sv();ren();document.getElementById('ln').value='';document.getElementById('la').value='';if(t!=='ex')recImg(item);}
+function delL(id){ld=ld.filter(x=>x.id!==id);sv();ren();}
+function lrep(){const dt=document.getElementById('ld').value||td,cashSale=db.filter(x=>x.d===dt&&x.v==='कॅश').reduce((s,x)=>s+x.a,0),vJama=ld.filter(x=>x.d===dt&&x.t==='vj').reduce((s,x)=>s+x.a,0),kPay=ld.filter(x=>x.d===dt&&x.t==='kp').reduce((s,x)=>s+x.a,0),exp=ld.filter(x=>x.d===dt&&x.t==='ex').reduce((s,x)=>s+x.a,0),tin=cashSale+vJama,tout=kPay+exp;document.getElementById('gin').innerText='₹ '+tin;document.getElementById('gout').innerText='₹ '+tout;document.getElementById('gbal').innerText='आज गल्ल्यात शिल्लक: ₹ '+(tin-tout);document.getElementById('al').innerText=ac.length?'नोंदवलेली खाती: '+ac.map(x=>x.n+' (₹'+x.b+')').join(', '):'';const ltb=document.getElementById('ltb');ltb.innerHTML='';ld.filter(x=>x.d===dt).forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+(x.t==='vj'?'व्यापारी जमा':x.t==='kp'?'किसान पेमेंट':'दुकान खर्च')+'</td><td><b>'+x.n+'</b><br><small>'+x.m+'</small></td><td class="num">₹'+x.a+'</td><td><button class="rbtn">📲</button> <button class="dbtn">X</button></td>';tr.querySelector('.rbtn').onclick=()=>recImg(x);tr.querySelector('.dbtn').onclick=()=>delL(x.id);ltb.appendChild(tr);});}
+function showStmt(){const sel=document.getElementById('stsel');if(!sel)return;const cur=sel.value;sel.innerHTML='';const all=new Array();Array.from(new Set(db.filter(x=>x.v!=='कॅश').map(x=>x.v).concat(ac.filter(x=>x.t==='v').map(x=>x.n)))).forEach(n=>all.push({v:'v:'+n,t:'व्यापारी: '+n}));Array.from(new Set(db.map(x=>x.k).concat(ac.filter(x=>x.t==='k').map(x=>x.n)))).forEach(n=>all.push({v:'k:'+n,t:'किसान: '+n}));stf.forEach(x=>all.push({v:'s:'+x.n,t:'कामगार: '+x.n}));all.forEach(x=>{const o=document.createElement('option');o.value=x.v;o.text=x.t;sel.add(o);});if(all.some(x=>x.v===cur))sel.value=cur;const val=sel.value;if(!val)return;const tp=val.slice(0,1),nm=val.slice(2),rows=new Array();let bal=0;if(tp==='v'){const a=ac.find(x=>x.t==='v'&&x.n===nm);if(a&&a.b){rows.push({d:'-',m:'मागील बाकी',p:a.b,n:0});bal+=a.b;}db.filter(x=>x.v===nm).slice().reverse().forEach(x=>{rows.push({d:x.d,m:x.m+' ('+x.c+'कॅ/'+x.w+'Kg)',p:x.a,n:0});bal+=x.a;});ld.filter(x=>x.t==='vj'&&x.n===nm).slice().reverse().forEach(x=>{rows.push({d:x.d,m:'जमा ('+x.m+')',p:0,n:x.a});bal-=x.a;});}else if(tp==='k'){const a=ac.find(x=>x.t==='k'&&x.n===nm);if(a&&a.b){rows.push({d:'-',m:'मागील बाकी',p:a.b,n:0});bal+=a.b;}db.filter(x=>x.k===nm).slice().reverse().forEach(x=>{rows.push({d:x.d,m:x.m+' ('+x.c+'कॅ/'+x.w+'Kg)',p:x.a,n:0});bal+=x.a;});ld.filter(x=>x.t==='kp'&&x.n===nm).slice().reverse().forEach(x=>{rows.push({d:x.d,m:'पेमेंट ('+x.m+')',p:0,n:x.a});bal-=x.a;});}else{const s=stf.find(x=>x.n===nm);if(s){let days=0;Object.keys(att).forEach(k=>{if(k.endsWith('_'+nm))days+=att[k];});const earn=Math.round((s.s/30)*days);rows.push({d:'एकूण',m:'पगार ('+days+' दिवस)',p:earn,n:0});bal+=earn;}ld.filter(x=>x.t==='ex'&&x.n==='पगार: '+nm).slice().reverse().forEach(x=>{rows.push({d:x.d,m:x.m,p:0,n:x.a});bal-=x.a;});}const tb=document.getElementById('stmttb');tb.innerHTML='';rows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+r.d+'</td><td>'+r.m+'</td><td class="num">'+(r.p?'₹'+r.p:'-')+'</td><td class="num">'+(r.n?'₹'+r.n:'-')+'</td>';tb.appendChild(tr);});document.getElementById('stmtbal').innerText='एकूण शिल्लक बाकी: ₹ '+bal;}
+function srep(){const dt=document.getElementById('hd').value||td,ym=dt.slice(0,7),spn=document.getElementById('spn');if(spn){const p=spn.value;spn.innerHTML='';stf.forEach(x=>{const o=document.createElement('option');o.value=o.text=x.n;spn.add(o);});if(stf.some(x=>x.n===p))spn.value=p;}const tb=document.getElementById('stftb');if(!tb)return;tb.innerHTML='';stf.forEach(x=>{const cur=att[dt+'_'+x.n];let days=0;Object.keys(att).forEach(k=>{if(k.startsWith(ym+'_')&&k.endsWith('_'+x.n))days+=att[k];});const earn=Math.round((x.s/30)*days),adv=ld.filter(i=>i.d.startsWith(ym)&&i.t==='ex'&&i.n==='पगार: '+x.n).reduce((s,i)=>s+i.a,0),bal=earn-adv,tr=document.createElement('tr');tr.innerHTML='<td><b>'+x.n+'</b><br><small>₹'+x.s+'/महिना</small></td><td><button class="bp">P</button> <button class="bh">½</button> <button class="ba">A</button><br><small>आज: <b>'+(cur===1?'हजर':cur===0.5?'अर्धा':cur===0?'गैरहजर':'-')+'</b></small></td><td class="num">दिन: '+days+'<br>कमाई: ₹'+earn+'<br>उचल: ₹'+adv+'<br><b>बाकी: ₹'+bal+'</b></td><td><button class="bs">📲</button></td>';tr.querySelector('.bp').onclick=()=>mkAtt(x.n,1);tr.querySelector('.bh').onclick=()=>mkAtt(x.n,0.5);tr.querySelector('.ba').onclick=()=>mkAtt(x.n,0);tr.querySelector('.bs').onclick=()=>stfImg(x,ym,days,earn,adv,bal);tb.appendChild(tr);});}
+function ren(){const tb=document.getElementById('tb');tb.innerHTML='';db.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td style="background:#fef9c3;cursor:pointer"><b>'+x.k+' ✎</b></td><td style="background:#fef9c3;cursor:pointer">'+x.v+' ✎</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">₹'+x.a+'</td><td><button>X</button></td>';tr.cells.item(0).onclick=()=>ed(x.id,'k');tr.cells.item(1).onclick=()=>ed(x.id,'v');tr.cells.item(6).querySelector('button').onclick=()=>del(x.id);tb.appendChild(tr);});const ks=Array.from(new Set(db.map(x=>x.k).concat(ac.filter(x=>x.t==='k').map(x=>x.n)))),vs=Array.from(new Set(db.filter(x=>x.v!=='कॅश').map(x=>x.v).concat(ac.filter(x=>x.t==='v').map(x=>x.n))));['kl','vl'].forEach((id,i)=>{const el=document.getElementById(id);el.innerHTML='';(i?vs:ks).forEach(n=>{const o=document.createElement('option');o.value=n;el.appendChild(o);});});const s1=document.getElementById('sv'),p1=s1.value;s1.innerHTML='';vs.forEach(v=>{const o=document.createElement('option');o.value=o.text=v;s1.add(o);});if(vs.includes(p1))s1.value=p1;const s2=document.getElementById('sk'),p2=s2.value;s2.innerHTML='';ks.forEach(k=>{const o=document.createElement('option');o.value=o.text=k;s2.add(o);});if(ks.includes(p2))s2.value=p2;chgV();krep();ltype();lrep();showStmt();srep();}
+function chgV(){const v=document.getElementById('sv').value,acc=ac.find(x=>x.t==='v'&&x.n===v);document.getElementById('ap').value=acc?acc.b:0;document.getElementById('jm').value=ld.filter(x=>x.t==='vj'&&x.n===v).reduce((s,x)=>s+x.a,0);slip();}
+function mrg(l){const mp={};l.forEach(x=>{const key=(x.m||'-')+'_'+x.r;if(!mp[key])mp[key]={m:x.m||'-',c:0,w:0,r:x.r,a:0};mp[key].c+=x.c;mp[key].w+=x.w;mp[key].a+=x.a;});return Object.values(mp);}
+function slip(){const v=document.getElementById('sv').value,l=db.filter(x=>x.v===v);document.getElementById('pv').innerText=v||'-';document.getElementById('pbn').innerText=document.getElementById('bn').value;document.getElementById('pdt').innerText=new Date().toLocaleDateString('en-GB');const stb=document.getElementById('stb');stb.innerHTML='';mrg(l).forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+x.m+'</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">'+x.a+'</td>';stb.appendChild(tr);});const ta=l.reduce((s,x)=>s+x.a,0),tc2=l.reduce((s,x)=>s+x.c,0),tw2=l.reduce((s,x)=>s+x.w,0),pc=+document.getElementById('pc').value||0,cf=+document.getElementById('cf').value||0,cm=Math.round(ta*pc/100),tot=ta+cm+cf,ap=+document.getElementById('ap').value||0,jm=+document.getElementById('jm').value||0;document.getElementById('cm').innerText=cm+' (कॅ:'+tc2+' | वजन:'+tw2+'Kg)';document.getElementById('tc').innerText=tot;document.getElementById('pap').innerText=ap;document.getElementById('pjm').innerText=jm;document.getElementById('psh').innerText=ap-jm;document.getElementById('gt').innerText=tot+ap-jm;}
+function krep(){const v=document.getElementById('sk').value,dt=document.getElementById('dt').value,l=db.filter(x=>x.k===v&&(!dt||x.d===dt));document.getElementById('pk').innerText=v||'-';document.getElementById('pkd').innerText=dt||td;const ktb=document.getElementById('ktb');ktb.innerHTML='';mrg(l).forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+x.m+'</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">'+x.a+'</td>';ktb.appendChild(tr);});const acc=ac.find(x=>x.t==='k'&&x.n===v),oldB=acc?acc.b:0,ta=l.reduce((s,x)=>s+x.a,0),tc=l.reduce((s,x)=>s+x.c,0),tw=l.reduce((s,x)=>s+x.w,0),cm=+document.getElementById('kcm').value||0,cf=+document.getElementById('kcf').value||0,acm=Math.round(ta*cm/100),acf=Math.round(tc*cf),paid=ld.filter(x=>x.t==='kp'&&x.n===v).reduce((s,x)=>s+x.a,0);document.getElementById('kps').innerText='कॅरेट: '+tc+' | वजन: '+tw+'Kg | एकूण: ₹'+ta+(oldB?' | मा.बाकी: ₹'+oldB:'')+' | सेवा('+cm+'%): ₹'+acm+' | खर्च: ₹'+acf+(paid?' | दिले: ₹'+paid:'');document.getElementById('ktc').innerText='निव्वळ देणे बाकी: ₹ '+(ta+oldB-acm-acf-paid);}
+function showPopup(url){const old=document.getElementById('pbox');if(old)old.remove();const box=document.createElement('div');box.id='pbox';box.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto';const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center';const b1=document.createElement('button');b1.innerText='📲 WhatsApp शेअर';b1.style.cssText='background:#16a34a;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;font-size:15px';const b2=document.createElement('button');b2.innerText='🖨️ प्रिंट / PDF';b2.style.cssText='background:#2563eb;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;font-size:15px';const b3=document.createElement('button');b3.innerText='✖ बंद करा';b3.style.cssText='background:#dc2626;color:#fff;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;font-size:15px';b3.onclick=()=>box.remove();b1.onclick=async()=>{try{const r=await fetch(url),b=await r.blob(),f=new File(new Array(b),'NFC_Patti.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:new Array(f)}))await navigator.share({files:new Array(f),title:'NFC नाशिक पट्टी'});else{const a=document.createElement('a');a.href=url;a.download='NFC_Patti.png';a.click();}}catch(e){const a=document.createElement('a');a.href=url;a.download='NFC_Patti.png';a.click();}};b2.onclick=()=>{box.remove();const w=window.open('','_blank');if(w){w.document.write('<html><body style="margin:0;text-align:center"><img src="'+url+'" style="max-width:100%" onload="setTimeout(()=>{window.print();window.close()},300)"></body></html>');w.document.close();}else{window.print();}};bar.append(b1,b2,b3);const im=document.createElement('img');im.src=url;im.style.cssText='max-width:100%;max-height:78vh;border-radius:6px;background:#fff';box.append(bar,im);document.body.appendChild(box);}
+function drawHeader(ctx,im,h){ctx.fillStyle='#fff';ctx.fillRect(0,0,720,h);ctx.strokeStyle='#15803d';ctx.lineWidth=6;ctx.strokeRect(8,8,704,h-16);ctx.save();ctx.globalAlpha=0.18;try{ctx.drawImage(im,210,h/2-130,300,280)}catch(e){}ctx.restore();ctx.fillStyle='#15803d';ctx.font='bold 15px sans-serif';ctx.textAlign='left';ctx.fillText('संपर्क: एस. बी. बागवान',28,42);ctx.textAlign='center';ctx.fillText('Subject to Nashik Jurisdiction',360,42);ctx.textAlign='right';ctx.fillText('रजि. फ्रुट मर्चंट',692,42);ctx.fillStyle='#0f172a';ctx.font='bold 17px sans-serif';ctx.textAlign='left';ctx.fillText('जावेद बागवान: 9657464544',28,66);ctx.textAlign='center';ctx.fillText('जमील बागवान: 9923021999',360,66);ctx.textAlign='right';ctx.fillText('आबिद बागवान: 9175391889',692,66);ctx.fillStyle='#15803d';ctx.font='bold 38px sans-serif';ctx.textAlign='center';ctx.fillText('नॅशनल फ्रुट कंपनी',360,114);ctx.fillStyle='#b45309';ctx.font='bold 20px sans-serif';ctx.fillText('फ्रुट मर्चंट अँड कमिशन एजंट',360,144);ctx.fillStyle='#15803d';ctx.fillRect(20,160,680,32);ctx.fillStyle='#fef9c3';ctx.font='bold 15px sans-serif';ctx.fillText('फ्रुट मार्केट यार्ड, शॉप नं. ६३, आर.टी.ओ. समोर, पेठरोड, पंचवटी, नाशिक - ४२२००३',360,181);}
+function recImg(item){const cv=document.createElement('canvas');cv.width=720;cv.height=540;const ctx=cv.getContext('2d'),im=new Image();im.src='logo.png';const go=()=>{drawHeader(ctx,im,540);ctx.fillStyle='#dcfce7';ctx.fillRect(28,205,664,38);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,205,664,38);ctx.fillStyle='#14532d';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.fillText(item.t==='vj'?'जमा पावती (PAYMENT RECEIPT)':'किसान भुगतान पावती (PAID VOUCHER)',360,231);ctx.textAlign='left';ctx.fillStyle='#0f172a';ctx.font='bold 19px sans-serif';ctx.fillText('नाव: '+item.n,40,278);ctx.textAlign='right';ctx.fillText('तारीख: '+item.d,680,278);ctx.textAlign='left';ctx.fillText('माध्यम / तपशिल: '+item.m,40,312);const acc=ac.find(x=>x.t===(item.t==='vj'?'v':'k')&&x.n===item.n),oldB=acc?acc.b:0,totSale=db.filter(x=>(item.t==='vj'?x.v:x.k)===item.n).reduce((s,x)=>s+x.a,0),prevPaid=ld.filter(x=>x.t===item.t&&x.n===item.n&&x.id!==item.id).reduce((s,x)=>s+x.a,0),prevBal=oldB+totSale-prevPaid,remBal=prevBal-item.a;ctx.fillStyle='#fef9c3';ctx.fillRect(28,330,664,74);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,330,664,74);ctx.fillStyle='#0f172a';ctx.font='bold 18px sans-serif';ctx.fillText('मागील बाकी (जमा आधी): ₹ '+prevBal,45,358);ctx.fillStyle='#15803d';ctx.fillText((item.t==='vj'?'आजची जमा रक्कम: ₹ ':'आज दिलेली रक्कम: ₹ ')+item.a+' /-',45,390);ctx.fillStyle='#15803d';ctx.fillRect(28,414,664,48);ctx.fillStyle='#fef9c3';ctx.font='bold 24px sans-serif';ctx.fillText('आता शिल्लक बाकी (Total): ₹ '+remBal+' /-',45,446);ctx.fillStyle='#14532d';ctx.font='bold 16px sans-serif';ctx.textAlign='right';ctx.fillText('नॅशनल फ्रुट कंपनी करिता',680,505);showPopup(cv.toDataURL('image/png'));};im.onload=go;im.onerror=go;}
+function stfImg(x,ym,days,earn,adv,bal){
+  const cv=document.createElement('canvas');cv.width=720;cv.height=540;const ctx=cv.getContext('2d'),im=new Image();im.src='logo.png';
+  const go=()=>{
+    drawHeader(ctx,im,540);
+    ctx.fillStyle='#dcfce7';ctx.fillRect(28,205,664,38);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,205,664,38);
+    ctx.fillStyle='#14532d';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.fillText('कामगार पगार व हाजरी स्लिप ('+ym+')',360,231);
+    ctx.textAlign='left';ctx.fillStyle='#0f172a';ctx.font='bold 19px sans-serif';
+    ctx.fillText('कामगार: '+x.n,40,278);ctx.textAlign='right';ctx.fillText('ठरलेला पगार: ₹'+x.s,680,278);ctx.textAlign='left';
+    ctx.fillText('एकूण हजर दिवस: '+days+' दिवस',40,312);
+    ctx.fillStyle='#fef9c3';ctx.fillRect(28,330,664,74);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,330,664,74);
+    ctx.fillStyle='#0f172a';ctx.font='bold 18px sans-serif';
+    ctx.fillText('कमावलेला पगार: ₹ '+earn,45,358);
+    ctx.fillStyle='#dc2626';ctx.fillText('घेतलेली उचल / जमा वजा: ₹ '+adv,45,390);
+    ctx.fillStyle='#15803d';ctx.fillRect(28,414,664,48);ctx.fillStyle='#fef9c3';ctx.font='bold 24px sans-serif';
+    ctx.fillText('निव्वळ देणे बाकी पगार: ₹ '+bal+' /-',45,446);
+    ctx.fillStyle='#14532d';ctx.font='bold 16px sans-serif';ctx.textAlign='right';ctx.fillText('नॅशनल फ्रुट कंपनी करिता',680,505);
+    showPopup(cv.toDataURL('image/png'));
+  };
+  im.onload=go;im.onerror=go;
+}
+
+function stmtImg(){
+  const sel=document.getElementById('stsel'),title=sel.options.item(sel.selectedIndex)?sel.options.item(sel.selectedIndex).text:'खाते स्टेटमेंट';
+  const trs=Array.from(document.querySelectorAll('#stmttb tr'));
+  const h=Math.max(560,360+trs.length*34);
+  const cv=document.createElement('canvas');cv.width=720;cv.height=h;const ctx=cv.getContext('2d'),im=new Image();im.src='logo.png';
+  const go=()=>{
+    drawHeader(ctx,im,h);
+    ctx.fillStyle='#dcfce7';ctx.fillRect(28,205,664,38);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,205,664,38);
+    ctx.fillStyle='#14532d';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('खाते उतारा / STATEMENT : '+title,360,231);
+    ctx.textAlign='left';ctx.fillStyle='#dcfce7';ctx.fillRect(28,255,664,34);ctx.strokeRect(28,255,664,34);
+    ctx.fillStyle='#14532d';ctx.font='bold 16px sans-serif';
+    ctx.fillText('तारीख',40,278);ctx.fillText('तपशिल',160,278);ctx.fillText('जमा/माल (+)',440,278);ctx.fillText('दिले/वजा (-)',575,278);
+    let y=289;ctx.fillStyle='#0f172a';ctx.font='bold 15px sans-serif';
+    trs.forEach(tr=>{const td=tr.cells;ctx.strokeStyle='#16a34a';ctx.strokeRect(28,y,664,34);ctx.fillText(td.item(0).innerText,40,y+22);ctx.fillText(td.item(1).innerText,160,y+22);ctx.fillText(td.item(2).innerText,450,y+22);ctx.fillText(td.item(3).innerText,585,y+22);y+=34;});
+    y+=10;ctx.fillStyle='#15803d';ctx.fillRect(28,y,664,44);ctx.fillStyle='#fef9c3';ctx.font='bold 21px sans-serif';
+    ctx.fillText(document.getElementById('stmtbal').innerText,40,y+29);
+    showPopup(cv.toDataURL('image/png'));
+  };
+  im.onload=go;im.onerror=go;
+}
+function waImg(isV){
+  const cv=document.createElement('canvas');cv.width=720;cv.height=880;const ctx=cv.getContext('2d'),im=new Image();im.src='logo.png';
+  const go=()=>{
+    drawHeader(ctx,im,880);
+    ctx.textAlign='left';ctx.fillStyle='#0f172a';ctx.font='bold 18px sans-serif';
+    if(isV){
+      ctx.fillText('व्यापारी: '+document.getElementById('pv').innerText,28,225);
+      ctx.fillText('नं.: '+document.getElementById('bn').value+' | ता.: '+new Date().toLocaleDateString('en-GB'),28,255);
+      ctx.fillText('मा. बाकी: '+document.getElementById('ap').value,380,225);
+      ctx.fillText('जमा: '+document.getElementById('jm').value+' | शिल्लक: '+(+document.getElementById('ap').value-+document.getElementById('jm').value),380,255);
+    }else{
+      ctx.fillText('किसान: '+document.getElementById('pk').innerText,28,225);
+      ctx.textAlign='right';ctx.fillText('ता.: '+document.getElementById('pkd').innerText,692,225);ctx.textAlign='left';
+    }
+    ctx.fillStyle='#dcfce7';ctx.fillRect(28,280,664,38);ctx.strokeStyle='#16a34a';ctx.lineWidth=2;ctx.strokeRect(28,280,664,38);
+    ctx.fillStyle='#14532d';ctx.font='bold 18px sans-serif';
+    ctx.fillText(isV?'तपशिल':'माल / फळ',40,305);ctx.fillText('कॅरेट',270,305);ctx.fillText('वजन',395,305);ctx.fillText('भाव',510,305);ctx.fillText('रुपये',615,305);
+    let y=318;ctx.fillStyle='#0f172a';ctx.font='bold 17px sans-serif';
+    document.querySelectorAll(isV?'#stb tr':'#ktb tr').forEach(tr=>{
+      const td=tr.cells;
+      if(td.length){ctx.strokeStyle='#16a34a';ctx.strokeRect(28,y,664,36);ctx.fillText(td.item(0).innerText,40,y+24);ctx.fillText(td.item(1).innerText,280,y+24);ctx.fillText(td.item(2).innerText,400,y+24);ctx.fillText(td.item(3).innerText,515,y+24);ctx.fillText(td.item(4).innerText,615,y+24);y+=36;}
+    });
+    if(isV){
+      ctx.fillStyle='#fef9c3';ctx.fillRect(28,y,664,40);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,y,664,40);
+      ctx.fillStyle='#0f172a';ctx.fillText('सेवा शुल्क: ₹'+document.getElementById('cm').innerText+' | एकूण: ₹'+document.getElementById('tc').innerText,40,y+26);y+=40;
+      ctx.fillStyle='#15803d';ctx.fillRect(28,y,664,44);ctx.fillStyle='#fef9c3';ctx.font='bold 21px sans-serif';
+      ctx.fillText('एकूण देणे बाकी: ₹ '+document.getElementById('gt').innerText,40,y+29);y+=90;
+      ctx.fillStyle='#14532d';ctx.font='bold 17px sans-serif';ctx.fillText('माल घेणाऱ्याची सही',35,y);ctx.textAlign='right';ctx.fillText('नॅशनल फ्रुट कंपनी करिता',685,y);
+    }else{
+      const v=document.getElementById('sk').value,dt=document.getElementById('dt').value;
+      const l=db.filter(x=>x.k===v&&(!dt||x.d===dt));
+      const acc=ac.find(x=>x.t==='k'&&x.n===v),oldB=acc?acc.b:0;
+      const ta=l.reduce((s,x)=>s+x.a,0),tc=l.reduce((s,x)=>s+x.c,0),tw=l.reduce((s,x)=>s+x.w,0);
+      const cm=+document.getElementById('kcm').value||0,cf=+document.getElementById('kcf').value||0;
+      const acm=Math.round(ta*cm/100),acf=Math.round(tc*cf),paid=ld.filter(x=>x.t==='kp'&&x.n===v).reduce((s,x)=>s+x.a,0);
+      ctx.fillStyle='#fef9c3';ctx.fillRect(28,y,664,38);ctx.strokeStyle='#16a34a';ctx.strokeRect(28,y,664,38);
+      ctx.fillStyle='#14532d';ctx.font='bold 18px sans-serif';
+      ctx.fillText('एकूण कॅरेट: '+tc+'   |   एकूण वजन: '+tw+' Kg',40,y+25);
+      ctx.textAlign='right';ctx.fillText('एकूण रुपये: ₹ '+ta,680,y+25);ctx.textAlign='left';y+=48;
+      const bh=185;ctx.strokeStyle='#16a34a';ctx.lineWidth=2;ctx.strokeRect(28,y,332,bh);ctx.strokeRect(360,y,332,bh);
+      ctx.fillStyle='#dcfce7';ctx.fillRect(28,y,332,34);ctx.fillRect(360,y,332,34);ctx.strokeRect(28,y,332,34);ctx.strokeRect(360,y,332,34);
+      ctx.fillStyle='#14532d';ctx.font='bold 17px sans-serif';
+      ctx.fillText('इतर तपशिल / शेरा',40,y+23);ctx.fillText('खर्च वजा तपशिल',372,y+23);
+      ctx.fillStyle='#0f172a';ctx.font='bold 16px sans-serif';
+      ctx.fillText('मागील बाकी: ₹ '+oldB,40,y+62);
+      ctx.fillText('दिलेली रक्कम (जमा): ₹ '+paid,40,y+98);
+      ctx.fillText('नॅशनल फ्रुट कंपनी करिता',40,y+165);
+      ctx.fillText('सेवा शुल्क ('+cm+'%):',372,y+62);ctx.textAlign='right';ctx.fillText('₹ '+acm,680,y+62);ctx.textAlign='left';
+      ctx.fillText('कॅरेट भाडे (₹'+cf+' x '+tc+'):',372,y+98);ctx.textAlign='right';ctx.fillText('₹ '+acf,680,y+98);ctx.textAlign='left';
+      ctx.fillText('एकूण खर्च वजा:',372,y+134);ctx.textAlign='right';ctx.fillText('₹ '+(acm+acf),680,y+134);ctx.textAlign='left';
+      y+=bh+10;ctx.fillStyle='#15803d';ctx.fillRect(28,y,664,46);ctx.fillStyle='#fef9c3';ctx.font='bold 22px sans-serif';
+      ctx.fillText(document.getElementById('ktc').innerText,40,y+31);
+    }
+    showPopup(cv.toDataURL('image/png'));
+  };
+  im.onload=go;im.onerror=go;
+}
+
+async function scan(ev){
+  const f=ev.target.files.item(0),key=localStorage.getItem('nfc_ak');
+  if(!f)return;if(!key)return alert('आधी ६. सेटिंग मध्ये API Key टाका');
+  const st=document.getElementById('st');st.innerText='⏳ AI वाचत आहे...';
+  const rd=new FileReader();
+  rd.onload=async()=>{
+    try{
+      const base=atob('aHR0cHM6Ly9nZW5lcmF0aXZlbGFuZ3VhZ2UuZ29vZ2xlYXBpcy5jb20vdjFiZXRhLw==');
+      const mRes=await fetch(base+'models?key='+encodeURIComponent(key));
+      const mData=await mRes.json();
+      const list=(mData.models||new Array()).filter(m=>m.supportedGenerationMethods&&m.supportedGenerationMethods.includes('generateContent')&&!m.name.includes('tts')&&!m.name.includes('audio')).map(m=>m.name);
+      const models=Array.from(new Set(list.filter(n=>n.includes('flash-lite')||n.includes('2.5-flash')||n.includes('pro')).concat(list)));
+      const body=JSON.stringify({contents:new Array({parts:new Array({text:'Extract ALL fruit mandi notebook rows as JSON array of objects: {"k":"farmer name if written at top else empty","v":"buyer name, if कॅश/cash/blank use कॅश","m":"fruit name in Marathi ONLY if written else empty","c":crates_number,"w":weight_kg,"r":rate_per_kg}. RULES: 1) If line has ONLY two multiplied numbers like "84 x 35 = 2940" or "26 x 20 = 520", then c=1, w=84 (or 26), r=35 (or 20). 2) If line has three numbers like "2 48 35 1680", then c=2, w=48, r=35. 3) NEVER put total amount (2940, 1680) into r!'},{inline_data:{mime_type:f.type,data:rd.result.split(',').at(1)}})}),generationConfig:{responseMimeType:'application/json'}});
+      let j=null;
+      for(let m of models){
+        st.innerText='⏳ प्रयत्न सुरू आहे ('+m.replace('models/','')+')...';
+        const res=await fetch(base+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body});
+        j=await res.json();if(!j.error)break;
+      }
+      if(!j||j.error){st.innerText='❌ API Error: '+(j&&j.error?j.error.message:'Server busy');return;}
+      const bt=String.fromCharCode(96)+String.fromCharCode(96)+String.fromCharCode(96);
+      const raw=j.candidates.at(0).content.parts.at(0).text.split(bt+'json').join('').split(bt).join('').trim();
+      const rows=JSON.parse(raw),dt=document.getElementById('d').value||td,dk=document.getElementById('k').value.trim()||'पार्टी',dm=document.getElementById('m').value.trim()||'-';
+      rows.forEach((x,i)=>{
+        if(x.w||x.r||x.c){
+          let c=+x.c||1,w=+x.w||0,r=+x.r||0;
+          if(w===0&&c>1){w=c;c=1;}
+          db.unshift({id:Date.now()+i,d:dt,k:x.k||dk,v:x.v||'कॅश',m:x.m||dm,c,w,r,a:Math.round((w||c)*r)});
+        }
+      });
+      sv();ren();st.innerText='✅ '+rows.length+' एन्ट्री जोडल्या!';
+    }catch(e){st.innerText='❌ Error: '+e.message;}
+  };
+  rd.readAsDataURL(f);
+}
+ren();
+</script>
+</body>
+</html>
