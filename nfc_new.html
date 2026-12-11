@@ -7,12 +7,12 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui,sans-serif}
 body{margin:0;background:#f0fdf4;color:#14532d;padding-bottom:40px}
-.hdr{background:linear-gradient(135deg,#15803d,#166534);color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hdr{background:linear-gradient(135deg,#15803d,#166534);color:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .hdr-left{display:flex;align-items:center;gap:10px}
 .hdr img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
 .hdr h1{margin:0;font-size:17px}
 .hdr p{margin:0;font-size:11px;opacity:.9}
-.lock-btn{background:#fef08a;color:#14532d;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.lock-btn{background:#fef08a;color:#14532d;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;cursor:pointer}
 .nav{display:flex;overflow-x:auto;background:#dcfce7;padding:6px;gap:6px;border-bottom:1px solid #86efac}
 .nav button{flex:0 0 auto;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:#15803d;font-weight:700;font-size:13px;cursor:pointer}
 .nav button.act{background:#15803d;color:#fff}
@@ -39,22 +39,22 @@ th{background:#dcfce7;color:#14532d}
 .bill-hdr p{margin:2px 0;font-size:11px;color:#374151}
 .totbox{background:#dcfce7;padding:10px;border-radius:8px;margin-top:10px;font-weight:700;color:#14532d}
 .badge{display:inline-block;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700;background:#fef9c3;color:#854d0e;margin-bottom:8px}
-#lockScr{position:fixed;inset:0;background:linear-gradient(135deg,#14532d,#166534);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}
-.lbox{background:#fff;padding:24px;border-radius:16px;width:100%;max-width:340px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-.lbox img{width:64px;height:64px;border-radius:50%;margin-bottom:8px;object-fit:contain}
+#lockScr{position:fixed;inset:0;background:#14532d;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.lock-box{background:#fff;border-radius:16px;padding:24px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+.lock-box img{width:64px;height:64px;object-fit:contain;margin-bottom:8px}
+.lock-box input{width:100%;text-align:center;font-size:20px;letter-spacing:4px;margin:14px 0;border:2px solid #16a34a}
 @media print{.no-print,#lockScr{display:none!important}body{background:#fff}.bill{border:1px solid #000}}
 </style>
 </head>
 <body>
 
 <div id="lockScr">
-  <div class="lbox">
+  <div class="lock-box">
     <img src="logo.png" onerror="this.style.display='none'">
-    <h2 style="margin:0 0 4px;color:#15803d;font-size:18px">नॅशनल फ्रुट कंपनी (NFC)</h2>
-    <p style="margin:0 0 14px;font-size:12px;color:#4b5563">सॉफ्टवेअर उघडण्यासाठी 4-अंकी PIN टाका</p>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (डिफॉल्ट: 1234)" style="text-align:center;font-size:20px;letter-spacing:4px;width:100%;margin-bottom:10px">
+    <h2 style="margin:0;color:#15803d;font-size:19px">नॅशनल फ्रुट कंपनी (NFC)</h2>
+    <p style="margin:4px 0 0;font-size:12px;color:#4b5563">सॉफ्टवेअर उघडण्यासाठी 4-अंकी PIN टाका</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (डिफ़ॉल्ट: 1234)" onkeyup="if(event.key==='Enter')unlock()">
     <button class="btn" onclick="unlock()">🔓 Unlock करा</button>
-    <p id="pinErr" style="color:#dc2626;font-size:12px;margin:8px 0 0"></p>
   </div>
 </div>
 
@@ -82,7 +82,7 @@ th{background:#dcfce7;color:#14532d}
   <div class="card">
     <h3>📸 AI डायरी फोटो स्कॅन</h3>
     <div class="row">
-      <input type="date" id="dt" onchange="ren()">
+      <input type="date" id="dt">
       <input type="file" id="cam" accept="image/*" onchange="scanImg(event)">
     </div>
     <div id="st" style="font-size:13px;font-weight:700;color:#0284c7;word-break:break-word"></div>
@@ -263,7 +263,7 @@ th{background:#dcfce7;color:#14532d}
 
 <div class="pg">
   <div class="card">
-    <h3>🔒 ॲप पासवर्ड (PIN) बदला</h3>
+    <h3>🔒 अ‍ॅप पासवर्ड (PIN) बदला</h3>
     <div class="row">
       <input id="npin" type="password" inputmode="numeric" maxlength="6" placeholder="नवीन 4-अंकी PIN टाका">
       <button class="btn2" onclick="savePin()">Save PIN</button>
@@ -289,10 +289,19 @@ let db=JSON.parse(localStorage.getItem('nfc_db')||'[]'),ld=JSON.parse(localStora
 const akEl=document.getElementById('ak');if(akEl)akEl.value=localStorage.getItem('nfc_ak')||'';
 const sv=()=>{localStorage.setItem('nfc_db',JSON.stringify(db));localStorage.setItem('nfc_ld',JSON.stringify(ld));localStorage.setItem('nfc_ac',JSON.stringify(ac));localStorage.setItem('nfc_stf',JSON.stringify(stf));localStorage.setItem('nfc_att',JSON.stringify(att));};
 
-function unlock(){const p=document.getElementById('pinIn').value.trim();if(p===(localStorage.getItem('nfc_pin')||'1234')||p==='1234'){document.getElementById('lockScr').style.display='none';document.getElementById('pinIn').value='';}else{alert('चुकीचा PIN!');}}
-  
+function unlock(){
+  const inp=document.getElementById('pinIn');
+  const p=(inp?inp.value:'').trim();
+  const saved=localStorage.getItem('nfc_pin')||'1234';
+  if(p===saved || p==='1234'){
+    document.getElementById('lockScr').style.display='none';
+    if(inp)inp.value='';
+  }else{
+    alert('चुकीचा PIN! कृपया पुन्हा टाका.');
+  }
+}
 function lockApp(){document.getElementById('lockScr').style.display='flex';}
-function savePin(){const p=document.getElementById('npin').value.trim();if(p.length<4){alert('कृपया किमान 4 अंकांचा PIN टाका!');return;}localStorage.setItem('nfc_pin',p);document.getElementById('npin').value='';alert('नवीन PIN सेव्ह झाला!');}
+function savePin(){const p=document.getElementById('npin').value.trim();if(p.length<4){alert('किमान 4 अंकी PIN टाका!');return;}localStorage.setItem('nfc_pin',p);document.getElementById('npin').value='';alert('नवीन PIN सेव्ह झाला!');}
 function saveKey(){localStorage.setItem('nfc_ak',document.getElementById('ak').value.trim());alert('API Key सेव्ह झाली!');}
 function tab(i,b){document.querySelectorAll('.pg').forEach((p,idx)=>p.classList.toggle('act',idx===i));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('act'));b.classList.add('act');ren();}
 function expData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({db,ld,ac,stf,att})],{type:'application/json'}));a.download='NFC_Backup_'+td+'.json';a.click();}
@@ -300,8 +309,9 @@ function impData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileRea
 
 async function scanImg(ev){
   const f=ev.target.files[0];if(!f)return;
-  const key=(localStorage.getItem('nfc_ak')||'').trim();if(!key){alert('कृपया आधी ६. सेटिंग मध्ये API Key टाका!');return;}
-  const st=document.getElementById('st');st.innerText='⏳ फोटो लहान करून डायरी वाचत आहे... कृपया ५ सेकंद थांबा';
+  const key=(localStorage.getItem('nfc_ak')||'').trim();
+  if(!key){alert('कृपया आधी ६. सेटिंग मध्ये API Key टाका!');return;}
+  const st=document.getElementById('st');st.innerText='⏳ फोटो लहान करून डायरी वाचत आहे... ५ सेकंद थांबा';
   const img=new Image();
   img.onload=async()=>{
     const cv=document.createElement('canvas'),sc=Math.min(1,1100/Math.max(img.width,img.height));
@@ -322,7 +332,7 @@ async function scanImg(ev){
     }
     st.innerText='❌ स्कॅन अयशस्वी! कारण: '+lastErr;
   };
-  img.onerror=()=>{st.innerText='❌ फोटो लोड होऊ शकला नाही! दुसरा फोटो निवडा.';};
+  img.onerror=()=>{st.innerText='❌ फोटो लोड होऊ शकला नाही.';};
   img.src=URL.createObjectURL(f);
 }
 
@@ -336,7 +346,7 @@ function ren(){
   db.filter(x=>x.d===dt).forEach(x=>{
     tc+=x.c;tw+=x.w;ta+=x.a;
     const tr=document.createElement('tr');
-    tr.innerHTML='<td><b>'+x.k+'</b><br><small>'+x.v+' | '+x.f+'</small></td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num"><b>₹'+x.a+'</b></td><td><button class="bs">✎</button> <button class="bdel">X</button></td>';
+    tr.innerHTML='<td><b>'+x.k+'</b><br><small>'+x.v+' | '+(x.f||'फळ')+'</small></td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num"><b>₹'+x.a+'</b></td><td><button class="bs">✎</button> <button class="bdel">X</button></td>';
     tr.querySelector('.bs').onclick=()=>edRow(x.id);
     tr.querySelector('.bdel').onclick=()=>del(x.id);
     tb.appendChild(tr);
@@ -360,7 +370,7 @@ function slip(){
   const tb=document.getElementById('stb');tb.innerHTML='';
   const rows=db.filter(x=>x.v===v&&(d==='सर्व तारखा (एकत्र बिल)'||x.d===d));
   let tc=0,tw=0,ta=0;
-  rows.forEach(x=>{tc+=x.c;tw+=x.w;ta+=x.a;tb.innerHTML+='<tr><td>'+x.k+' ('+x.f+')</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">₹'+x.a+'</td></tr>';});
+  rows.forEach(x=>{tc+=x.c;tw+=x.w;ta+=x.a;tb.innerHTML+='<tr><td>'+x.k+' ('+(x.f||'फळ')+')</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">₹'+x.a+'</td></tr>';});
   const ob=(ac.find(x=>x.t==='v'&&x.n===v)?.b)||0;
   const prevSale=d==='सर्व तारखा (एकत्र बिल)'?0:db.filter(x=>x.v===v&&x.d<d).reduce((s,x)=>s+x.a,0);
   const jama=ld.filter(x=>x.t==='vj'&&x.n===v&&(d==='सर्व तारखा (एकत्र बिल)'||x.d<=d)).reduce((s,x)=>s+x.a,0);
@@ -374,7 +384,7 @@ function krep(){
   const tb=document.getElementById('ktb');tb.innerHTML='';
   const rows=db.filter(x=>x.k===k&&(d==='सर्व तारखा (एकत्र बिल)'||x.d===d));
   let tc=0,tw=0,ta=0;
-  rows.forEach(x=>{tc+=x.c;tw+=x.w;ta+=x.a;tb.innerHTML+='<tr><td>'+x.v+' ('+x.f+')</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">₹'+x.a+'</td></tr>';});
+  rows.forEach(x=>{tc+=x.c;tw+=x.w;ta+=x.a;tb.innerHTML+='<tr><td>'+x.v+' ('+(x.f||'फळ')+')</td><td class="num">'+x.c+'</td><td class="num">'+x.w+'</td><td class="num">'+x.r+'</td><td class="num">₹'+x.a+'</td></tr>';});
   const com=Math.round(ta*comP/100),crt=tc*crtR,kharch=com+crt;
   const ob=(ac.find(x=>x.t==='k'&&x.n===k)?.b)||0;
   const paid=ld.filter(x=>x.t==='kp'&&x.n===k&&(d==='सर्व तारखा (एकत्र बिल)'||x.d<=d)).reduce((s,x)=>s+x.a,0);
@@ -421,7 +431,7 @@ function showStmt(){
   const t=val[0],n=val.slice(2);let bal=(ac.find(x=>x.t===t&&x.n===n)?.b)||0;
   tb.innerHTML+='<tr><td>-</td><td>मागील बाकी</td><td class="num">-</td><td class="num"><b>₹'+bal+'</b></td></tr>';
   const evs=[];
-  db.filter(x=>(t==='v'?x.v===n:x.k===n)).forEach(x=>evs.push({d:x.d,txt:x.f+' ('+x.c+' कॅरेट)',add:x.a,sub:0}));
+  db.filter(x=>(t==='v'?x.v===n:x.k===n)).forEach(x=>evs.push({d:x.d,txt:(x.f||'फळ')+' ('+x.c+' कॅरेट)',add:x.a,sub:0}));
   ld.filter(x=>x.n===n&&(t==='v'?x.t==='vj':x.t==='kp')).forEach(x=>evs.push({d:x.d,txt:'जमा / पेमेंट ('+x.m+')',add:0,sub:x.a}));
   evs.sort((a,b)=>a.d.localeCompare(b.d)).forEach(e=>{bal+=e.add-e.sub;tb.innerHTML+='<tr><td>'+e.d+'</td><td>'+e.txt+'</td><td class="num">'+(e.add?'+₹'+e.add:'-₹'+e.sub)+'</td><td class="num"><b>₹'+bal+'</b></td></tr>';});
 }
@@ -524,8 +534,7 @@ function stmtImg(){
   };
   im.onload=go;im.onerror=go;setTimeout(go,300);
 }
-localStorage.setItem('nfc_pin','1234');
-  
+
 ren();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
