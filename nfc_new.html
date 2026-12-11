@@ -145,9 +145,10 @@ function stmtImg(){
   im.onload=go;im.onerror=go;
 }
 function waImg(isV){
-  const cv=document.createElement('canvas');cv.width=720;cv.height=880;const ctx=cv.getContext('2d'),im=new Image();im.src='logo.png';
+  const rows=document.querySelectorAll(isV?'#vtb tr':'#ktb tr').length,H=Math.max(880,580+rows*38),cv=document.createElement('canvas');cv.width=720;cv.height=H;
+
   const go=()=>{
-    drawHeader(ctx,im,880);
+    drawHeader(ctx,im,H);
     ctx.textAlign='left';ctx.fillStyle='#0f172a';ctx.font='bold 18px sans-serif';
     if(isV){
       ctx.fillText('व्यापारी: '+document.getElementById('pv').innerText,28,225);
