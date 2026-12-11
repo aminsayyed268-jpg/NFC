@@ -145,7 +145,8 @@ function stmtImg(){
   im.onload=go;im.onerror=go;
 }
 function waImg(isV){
-  const rows=document.querySelectorAll(isV?'#vtb tr':'#ktb tr').length,H=Math.max(880,580+rows*38),cv=document.createElement('canvas');cv.width=720;cv.height=H;
+  const rows=document.querySelectorAll(isV?'#stb tr':'#ktb tr').length,H=Math.max(880,600+rows*38),cv=document.createElement('canvas');cv.width=720;cv.height=H;
+
 
   const go=()=>{
     drawHeader(ctx,im,H);
