@@ -523,7 +523,8 @@ function stmtImg(){
   };
   im.onload=go;im.onerror=go;setTimeout(go,300);
 }
-
+localStorage.setItem('nfc_pin','1234');
+  
 ren();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script>
