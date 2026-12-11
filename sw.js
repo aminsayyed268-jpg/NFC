@@ -1,1 +1,2 @@
-self.addEventListener('fetch',e=>e.respondWith(caches.open('nfc-v2').then(c=>fetch(e.request).then(r=>{c.put(e.request,r.clone());return r;}).catch(()=>c.match(e.request)))));
+self.addEventListener('fetch',e=>e.respondWith(caches.open('nfc-v3').then(c=>fetch(e.request).then(r=>{c.put(e.request,r.clone());return r;}).catch(()=>c.match(e.request)))));
+
