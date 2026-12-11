@@ -327,7 +327,7 @@ async function scanImg(ev){
   r.onload=async()=>{
     try{
       const b64=r.result.split(',')[1],dt=document.getElementById('dt').value||td;
-      const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Extract fruit auction diary rows as strict JSON array: [{"k":"farmer name in Marathi","v":"buyer name in Marathi or कॅश","f":"fruit name in Marathi","c":crates_number,"w":weight_kg_number,"r":rate_number}]. Return ONLY raw JSON array, no markdown.'},{inline_data:{mime_type:f.type||'image/jpeg',data:b64}}]}]})});
+      const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Extract fruit auction diary rows as strict JSON array: [{"k":"farmer name in Marathi","v":"buyer name in Marathi or कॅश","f":"fruit name in Marathi","c":crates_number,"w":weight_kg_number,"r":rate_number}]. Return ONLY raw JSON array, no markdown.'},{inline_data:{mime_type:f.type||'image/jpeg',data:b64}}]}]})});
       const j=await res.json(),txt=(j.candidates?.[0]?.content?.parts?.[0]?.text||'').replace(/```json|```/g,'').trim();
       const arr=JSON.parse(txt);
       arr.forEach((x,idx)=>{const c=+x.c||0,w=+x.w||0,rt=+x.r||0;db.push({id:Date.now()+idx,d:dt,k:x.k||'किसान',v:x.v||'कॅश',f:x.f||'फळ',c,w,r:rt,a:Math.round((w>0?w:c)*rt)});});
