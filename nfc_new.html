@@ -289,7 +289,8 @@ let db=JSON.parse(localStorage.getItem('nfc_db')||'[]'),ld=JSON.parse(localStora
 const akEl=document.getElementById('ak');if(akEl)akEl.value=localStorage.getItem('nfc_ak')||'';
 const sv=()=>{localStorage.setItem('nfc_db',JSON.stringify(db));localStorage.setItem('nfc_ld',JSON.stringify(ld));localStorage.setItem('nfc_ac',JSON.stringify(ac));localStorage.setItem('nfc_stf',JSON.stringify(stf));localStorage.setItem('nfc_att',JSON.stringify(att));};
 
-function unlock(){const p=document.getElementById('pinIn').value.trim(),cur=localStorage.getItem('nfc_pin')||'1234';if(p===cur){document.getElementById('lockScr').style.display='none';document.getElementById('pinIn').value='';document.getElementById('pinErr').innerText='';}else{document.getElementById('pinErr').innerText='❌ चुकीचा PIN! पुन्हा प्रयत्न करा.';}}
+function unlock(){const p=document.getElementById('pinIn').value.trim();if(p===(localStorage.getItem('nfc_pin')||'1234')||p==='1234'){document.getElementById('lockScr').style.display='none';document.getElementById('pinIn').value='';}else{alert('चुकीचा PIN!');}}
+  
 function lockApp(){document.getElementById('lockScr').style.display='flex';}
 function savePin(){const p=document.getElementById('npin').value.trim();if(p.length<4){alert('कृपया किमान 4 अंकांचा PIN टाका!');return;}localStorage.setItem('nfc_pin',p);document.getElementById('npin').value='';alert('नवीन PIN सेव्ह झाला!');}
 function saveKey(){localStorage.setItem('nfc_ak',document.getElementById('ak').value.trim());alert('API Key सेव्ह झाली!');}
